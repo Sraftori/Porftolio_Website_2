@@ -1,6 +1,7 @@
-// Paste your Formspree endpoint here (looks like https://formspree.io/f/abcdwxyz)
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mkjorvky';
+
 // Mobile Drawer Toggle
+
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const closeMenuBtn = document.getElementById('closeMenuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -8,14 +9,14 @@ const mobileOverlay = document.getElementById('mobileOverlay');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 
 function openDrawer() {
-  mobileMenu.classList.remove('translate-x-full'); // Slides it in
-  mobileOverlay.classList.remove('hidden');          // Shows dark backdrop
-  document.body.classList.add('overflow-hidden');   // Prevents background scrolling
+  mobileMenu.classList.remove('translate-x-full'); 
+  mobileOverlay.classList.remove('hidden'); 
+  document.body.classList.add('overflow-hidden');
 }
 
 function closeDrawer() {
-  mobileMenu.classList.add('translate-x-full');    // Slides it back out
-  mobileOverlay.classList.add('hidden');           // Hides dark backdrop
+  mobileMenu.classList.add('translate-x-full');  
+  mobileOverlay.classList.add('hidden'); 
   document.body.classList.remove('overflow-hidden');
 }
 
@@ -24,14 +25,11 @@ if (mobileMenuBtn && closeMenuBtn && mobileMenu && mobileOverlay) {
   closeMenuBtn.addEventListener('click', closeDrawer);
   mobileOverlay.addEventListener('click', closeDrawer);
 
-  // Automatically close the drawer when any nav link is tapped
   mobileLinks.forEach((link) => link.addEventListener('click', closeDrawer));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ==========================================
-  // 1. Input Event (Client Name)
-  // ==========================================
+ 
   const searchInput = document.getElementById('search');
   const inputMsg = document.querySelector('.inputMsg');
 
@@ -42,9 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 2. Project Selection & Custom Request Toggle
-  // ==========================================
+ 
   const countrySelect = document.getElementById('countrySelect');
   const changeMsg = document.querySelector('.changeMsg');
   const customRequestBtn = document.getElementById('customRequestBtn');
@@ -63,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (countrySelect && changeMsg) {
     countrySelect.addEventListener('change', (e) => {
       const selectedProject = e.target.value;
-      // Picking a dropdown option cancels any open custom request
+      
       closeCustomRequest();
       if (selectedProject !== 'None') {
         changeMsg.textContent = selectedProject;
@@ -73,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Custom Request Button Handler
   if (customRequestBtn && customRequestDiv) {
     customRequestBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -96,9 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 3. Feature Wishlist (Enter, Click Add, & Keyup)
-  // ==========================================
+ 
   const keyInput = document.getElementById('keyInput');
   const addFeatureBtn = document.getElementById('addFeatureBtn');
   const keyMsg = document.querySelector('.keyMsg');
@@ -151,9 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 4. Check Availability
-  // ==========================================
+ 
   const clickEventBtn = document.getElementById('clickEvent');
   const clickMsg = document.querySelector('.clickMsg');
 
@@ -207,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return date.toLocaleDateString([], { weekday: 'long' });
   };
 
-  // Current weekday + minutes-since-midnight in the schedule's timezone
   const getNowInZone = (timeZone) => {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone,
@@ -250,7 +240,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const now = getNowInZone(timezone);
         const today = schedule[DAYS[now.dayIndex]];
 
-        // Currently inside a working window?
         if (today && now.minutes >= toMinutes(today.start) && now.minutes < toMinutes(today.end)) {
           const endLocalDate = convertScheduleTimeToLocalDate(today.end, 0, timezone);
           setStatus(
@@ -261,7 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
-        // Otherwise find the next upcoming window
         let nextText = '';
         for (let offset = 0; offset <= 7; offset++) {
           const dayName = DAYS[(now.dayIndex + offset) % 7];
@@ -292,9 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 5. Submit Event
-  // ==========================================
+
   const loginForm = document.getElementById('loginForm');
   const loginMsg = document.querySelector('.loginMsg');
 
@@ -309,7 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const emailValue = emailInput ? emailInput.value.trim() : '';
       let project = countrySelect ? countrySelect.value : '';
 
-      // If user typed in the wishlist input but forgot to hit Enter or click Add, capture it now
       if (keyInput && keyInput.value.trim()) {
         addFeatureFromInput();
       }
@@ -374,7 +359,6 @@ document.addEventListener('DOMContentLoaded', () => {
         loginMsg.className = 'loginMsg text-center mt-4 font-medium text-emerald-400 h-6';
         loginMsg.textContent = `Thanks ${name}! Your request was sent. I'll get back to you soon.`;
 
-        // Reset the form and all live-updated UI
         loginForm.reset();
         closeCustomRequest();
         if (inputMsg) inputMsg.textContent = '...';
@@ -394,9 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 6. Cross-Platform Gmail Link Router
-  // ==========================================
+
   const gmailLink = document.getElementById('gmailLink');
 
   if (gmailLink) {
