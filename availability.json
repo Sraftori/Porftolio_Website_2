@@ -4,7 +4,7 @@
     "sunday": { "start": "16:00", "end": "20:00" },
     "monday": { "start": "14:00", "end": "22:00" },
     "tuesday": { "start": "12:00", "end": "18:00" },
-    "thursday": { "start": "11:00", "end": "20:00" },
+    "thursday": { "start": "13:00", "end": "20:00" },
     "saturday": { "start": "13:00" , "end": "22:00" }
   }
 }
